@@ -81,22 +81,20 @@
 // src/components/about/ProfileCard.jsx
 import React, { useState } from 'react'
 import { FaCheckCircle } from 'react-icons/fa'
+import { portfolioStats } from '../../config/site'
 
 const tabContent = {
-  Vision: `To design AI systems that bridge the gap between cutting-edge research and real-world impact — 
-           focusing on sustainable solutions in agriculture, education, and enterprise automation. 
-           My vision is to leverage AI as a transformative tool that empowers people and industries 
-           rather than replacing them.`,
+  Vision: `Deliver production-grade AI with clear architecture and measurable outcomes—whether NAVTTC-scale 
+           government systems, enterprise agentic workflows, or precision agriculture. I focus on reliable 
+           automation stakeholders can trust.`,
 
-  Expertise: `Specialized in Generative AI, NLP, and Computer Vision with strong capabilities in MLOps 
-              and cloud deployment. Skilled in building LLM-powered assistants, geospatial AI pipelines, 
-              and large-scale data processing workflows. Proficient with TensorFlow, PyTorch, YOLOv8, 
-              OpenCV, and cloud platforms like AWS, Azure, and Vercel.`,
+  Expertise: `Agentic AI and LLMs (LangChain, LangGraph, AutoGen), RAG, OCR (PaddleOCR), and Azure Cognitive 
+              Search—plus ML/CV (YOLOv8, Detectron2) and Google Earth Engine. I own MySQL architecture, 
+              DevOps (IIS, Plesk, Azure DevOps, Docker, Kubernetes), and delivery across AWS, GCP, and Azure.`,
 
-  Innovation: `I thrive on exploring novel applications of AI — from AI-driven crop variety recognition 
-               to smart CRM automation. I enjoy pushing boundaries by integrating emerging tech like 
-               transformers, multimodal AI, and real-time inference systems into products that solve 
-               high-impact problems.`,
+  Innovation: `From WebSocket LangGraph engines to multi-agent qualification generation and dynamic reporting, 
+               I build AI that plugs into real operations—mentoring 3–4 interns and iterating with government 
+               and enterprise partners.`,
 }
 
 const ProfileCard = () => {
@@ -112,7 +110,7 @@ const ProfileCard = () => {
         <div>
           <h3 className="text-xl font-semibold">Muhammad Anas</h3>
           <p className="text-sm text-gray-500 dark:text-gray-400">
-            Senior AI Solution Architect
+            Technical Project Lead · AI/ML Engineer · Agentic AI & LLM systems
           </p>
           <div className="flex items-center text-green-500 mt-1 text-sm">
             <FaCheckCircle className="mr-1" />
@@ -145,7 +143,7 @@ const ProfileCard = () => {
 
       {/* Tags */}
       <div className="mt-4 flex flex-wrap gap-2">
-        {['Strategic Planning', 'AI Innovation', 'Solution Architecture'].map(
+        {['Technical leadership', 'Agentic AI', 'DevOps & delivery'].map(
           (tag, idx) => (
             <span
               key={idx}
@@ -160,10 +158,10 @@ const ProfileCard = () => {
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
         {[
-          { title: 'AI Models Deployed', value: '25+' },
-          { title: 'Projects Delivered', value: '50+' },
+          { title: 'AI Models Deployed', value: String(portfolioStats.aiModelsDeployed) },
+          { title: 'Projects Delivered', value: String(portfolioStats.projectsDelivered) },
           { title: 'Years Experience', value: '4+' },
-          { title: 'Technologies Mastered', value: '20+' },
+          { title: 'Interns mentored', value: '3–4' },
         ].map((item, index) => (
           <div
             key={index}

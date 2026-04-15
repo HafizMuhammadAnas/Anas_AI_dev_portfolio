@@ -18,6 +18,7 @@ const HeroSection = lazy(() => import('./Components/HeroSection'))
 const About = lazy(() => import('./Components/About'))
 const ExperienceTimeline = lazy(() => import('./Components/ExperienceTimeline'))
 const FeaturedProjects = lazy(() => import('./Components/FeaturedProjects'))
+const Contact = lazy(() => import('./Components/Contact'))
 
 const LoadingSpinner = () => (
   <div className="flex items-center justify-center min-h-screen bg-white dark:bg-[#0B0B0F]">
@@ -75,6 +76,7 @@ function App() {
         <Route path="/about" element={<About/>} />
         <Route path="/experience" element={<ExperienceTimeline/>} />
         <Route path="/projects" element={<FeaturedProjects/>} />
+        <Route path="/contact" element={<Contact/>} />
       </Routes>
     </Suspense>
     </div>

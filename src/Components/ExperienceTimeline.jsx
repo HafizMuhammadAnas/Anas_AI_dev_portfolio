@@ -1,64 +1,58 @@
-import { Briefcase, CalendarDays } from 'lucide-react';
+import { CalendarDays } from 'lucide-react';
 import { motion } from 'framer-motion';
-// import { useTheme } from 'next-themes';
-import { useEffect, useState } from 'react';
 import Layout from './shared/Layout';
 
 const experiences = [
   {
-    title: 'AI Developer',
-    company: 'E-Strats',
+    title: 'AI Developer & Technical Project Lead',
+    company: 'E-strats',
+    location: 'Islamabad, Pakistan',
     achievements: [
-      'Led development of EmpowerID Agent Service - microservices-based AI orchestration platform with 9 core services using Python, FastAPI, and .NET',
-      'Architected AI Pipeline for Sales Automation integrating Azure Functions, Cognitive Search, and OpenAI for CRM data processing and guidance generation',
-      'Developed MCP-Based AI Developer Assistant MVP using Python MCP server, ChromaDB RAG, and VS Code extension for code generation and modification',
-      'Implemented vector search systems with Pinecone, ChromaDB, FAISS, and Azure AI Search for semantic retrieval and similarity matching',
-      'Integrated LLMs (OpenAI GPT, Anthropic Claude) with LangChain for multi-provider AI capabilities and tool calling',
-      'Built real-time communication features using WebSockets and REST APIs with OAuth2/OpenID Connect authentication',
-      'Optimized system performance through Docker containerization, Redis caching, and horizontal scaling strategies',
-      'Delivered enterprise-ready solutions with measurable impact: 30% reduction in development time, 60% decrease in manual analysis, and improved sales forecasting accuracy',
+      'Led full lifecycle delivery of 12 interconnected government information systems for NAVTTC, covering Qualification Development, Institute Registration, Accreditation, Reporting, Testing, Certification, LMS, and Job Portal — from requirements gathering to production deployment.',
+      'Developed three Python-based AI pipelines for the NAVTTC platform: OCR document processing (PaddleOCR), multi-agent Auto Qualification Development, and AI-powered dynamic Report Generation — automating critical government workflows.',
+      'Conducted direct stakeholder engagement with GIZ and NAVTTC representatives for requirements gathering and domain analysis; translated complex regulatory workflows into technical specifications.',
+      'Designed and managed the full MySQL database architecture across all 12 systems using Navicat, MySQL Workbench, and XAMPP; maintained data integrity, schema consistency, and cross-system relationships.',
+      'Managed all DevOps operations: IIS and Plesk deployment pipelines, Azure DevOps integration, and GitHub repository management across 12 project repositories.',
+      'Architected the Agentic AI module for the EmpowerNow enterprise platform using LangGraph, LangChain, GPT-4o, and WebSocket pipelines — enabling real-time AI-driven workflow orchestration.',
+      'Built an AI Sales Intelligence Pipeline integrating Azure OpenAI, Azure Functions, and SQL Server — automating CRM updates, document indexing, and opportunity analysis.',
+      'Mentored 3–4 interns on AI workflow automation and enterprise development practices; coordinated project tracking via Slack, Google Chat, and Trello.',
     ],
-    type: 'April 2025 – Present',
+    type: 'Apr 2025 – Present',
     side: 'left',
     badgeColor: 'bg-sky-500',
   },
   {
     title: 'ML & Computer Vision Engineer',
-    company: 'Farmdar',
+    company: 'FARMDAR',
+    location: 'Lahore, Pakistan',
     achievements: [
-     'Developed AI-driven solutions for agriculture using ML, Computer Vision, and Geospatial Analysis.',
-      'Designed and deployed scalable ML pipelines for crop classification, disease detection, and sowing date prediction.',
-      'Optimized models for real-time performance, achieving high accuracy in crop classification.',
-      'Integrated Google Earth Engine (GEE) and Google Cloud Storage for efficient satellite data processing.',
-      'Mentored junior engineers and promoted best practices in AI/ML development.',
+      'Led AI solution development for precision agriculture: crop classification, BPH disease detection, sowing date prediction, and Sugarcane Variety Detection using YOLOv8, Detectron2, and satellite imagery pipelines.',
+      'Integrated Google Earth Engine (GEE) and Google Cloud Storage for large-scale satellite data ingestion and processing; optimized inference pipelines for real-time performance.',
+      'Mentored junior engineers and established ML best practices across the team.',
     ],
-    type: 'Nov 2023 – April 2025',
+    type: 'Nov 2023 – Apr 2025',
     side: 'right',
     badgeColor: 'bg-yellow-500',
   },
   {
-    title: 'ML/NLP Engineer',
+    title: 'ML / NLP Engineer',
     company: 'Aircod Tech',
+    location: 'Lahore, Pakistan',
     achievements: [
-     'Led CRM system development on Azure, automating customer service workflows.',
-      'Built AI/ML algorithms for automatic task assignment, reducing response times.',
-      'Developed chatbot with Azure Bot Framework, improving customer satisfaction.',
-      'Integrated feedback mechanisms to enhance CRM system performance.',
-      'Collaborated with backend developers to ensure scalability and reliability on Azure.',
+      'Developed a cloud-native CRM on Azure with AI/ML-driven task assignment and routing, significantly reducing manual response times.',
+      'Built and deployed an Azure Bot Framework chatbot for automated customer query handling with a continuous feedback loop for model improvement.',
     ],
     type: 'Jul 2023 – Nov 2023',
     side: 'left',
     badgeColor: 'bg-green-500',
   },
   {
-    title: 'Artificial Intelligence Engineer',
-    company: '46 Labs Lo',
+    title: 'AI Engineer',
+    company: '46 Labs',
+    location: 'Lahore, Pakistan',
     achievements: [
-      'Developed AI-powered solutions for education, travel, and agriculture domains.',
-      'Fine-tuned Generative AI models (GPT-3.5, MPT7B) for recommendations and document generation.',
-      'Built NLP pipelines for intent recognition, entity extraction, and text summarization.',
-      'Integrated Speech-to-Text and Text-to-Speech technologies for voice-based applications.',
-      'Delivered scalable solutions that improved customer engagement and operational efficiency.',
+      'Fine-tuned Generative AI models (GPT-3.5, MPT7B) for personalized recommendations, document generation, and educational support across multiple verticals.',
+      'Built NLP pipelines for intent recognition, entity extraction, and text summarization; integrated OpenAI Whisper (STT) and Google TTS for voice-based AI assistants.',
     ],
     type: 'Aug 2021 – Jun 2023',
     side: 'right',
@@ -67,6 +61,8 @@ const experiences = [
 ];
 
 const ExperienceCard = ({ exp, index }) => {
+  const isMultiRole = Array.isArray(exp.roles) && exp.roles.length > 0
+
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.95 }}
@@ -74,26 +70,60 @@ const ExperienceCard = ({ exp, index }) => {
       whileHover={{ y: -4 }}
       transition={{ duration: 0.6, delay: index * 0.15 }}
       viewport={{ once: true }}
-      className={`w-full md:w-1/2 p-4 ${exp.side === 'left' ? 'text-left' : 'text-left'} `}
+      className={`w-full md:w-1/2 p-4 text-left ${isMultiRole ? 'md:max-w-xl lg:max-w-2xl' : ''}`}
     >
       <div className="relative bg-card border border-border rounded-2xl shadow-md p-6">
         <div className="absolute -top-4 -left-4">
           <div className={`w-3 h-3 rounded-full ${exp.badgeColor}`}></div>
         </div>
-        <h3 className="text-xl font-semibold">{exp.title}</h3>
-        <p className="text-muted-foreground text-sm mb-2">@ {exp.company}</p>
-        <span className="text-xs px-2 py-1 bg-muted text-muted-foreground rounded-full inline-flex items-center gap-1">
-          <CalendarDays size={12} /> {exp.type}
-        </span>
-        <ul className="mt-4 list-disc pl-5 space-y-1 text-sm text-muted-foreground">
-          {exp.achievements.map((point, idx) => (
-            <li key={idx}>{point}</li>
-          ))}
-        </ul>
+        {isMultiRole ? (
+          <>
+            <h3 className="text-xl font-semibold">{exp.company}</h3>
+            {exp.location ? (
+              <p className="text-muted-foreground text-sm mb-2">{exp.location}</p>
+            ) : null}
+            <span className="text-xs px-2 py-1 bg-muted text-muted-foreground rounded-full inline-flex items-center gap-1">
+              <CalendarDays size={12} /> {exp.type}
+            </span>
+            <div className="mt-6 space-y-8 border-t border-border pt-6">
+              {exp.roles.map((role, ri) => (
+                <div key={ri}>
+                  <h4 className="text-base font-semibold text-foreground leading-snug pr-2">
+                    {role.title}
+                  </h4>
+                  {role.period ? (
+                    <p className="mt-1 text-xs font-medium text-muted-foreground">{role.period}</p>
+                  ) : null}
+                  <ul className="mt-3 list-disc pl-5 space-y-2 text-sm text-muted-foreground">
+                    {role.achievements.map((point, idx) => (
+                      <li key={idx}>{point}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </>
+        ) : (
+          <>
+            <h3 className="text-xl font-semibold">{exp.title}</h3>
+            <p className="text-muted-foreground text-sm mb-1">@ {exp.company}</p>
+            {exp.location ? (
+              <p className="text-muted-foreground text-xs mb-2">{exp.location}</p>
+            ) : null}
+            <span className="text-xs px-2 py-1 bg-muted text-muted-foreground rounded-full inline-flex items-center gap-1">
+              <CalendarDays size={12} /> {exp.type}
+            </span>
+            <ul className="mt-4 list-disc pl-5 space-y-1 text-sm text-muted-foreground">
+              {exp.achievements.map((point, idx) => (
+                <li key={idx}>{point}</li>
+              ))}
+            </ul>
+          </>
+        )}
       </div>
     </motion.div>
-  );
-};
+  )
+}
 
 const ExperienceTimeline = () => {
 //   const { theme } = useTheme();
@@ -116,7 +146,7 @@ const ExperienceTimeline = () => {
         {experiences.map((exp, i) => (
           <div
             key={i}
-            className={`w-full flex justify-${exp.side === 'left' ? 'start' : 'end'} my-6`}
+            className={`w-full flex my-6 ${exp.side === 'left' ? 'justify-start' : 'justify-end'}`}
           >
             <ExperienceCard exp={exp} index={i} />
           </div>

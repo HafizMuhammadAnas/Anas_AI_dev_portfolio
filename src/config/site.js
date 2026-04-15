@@ -1,13 +1,49 @@
+/**
+ * Distinct initiatives: NAVTTC (12 systems), EmpowerNow, Sales Intelligence, Educational assistant,
+ * Travel assistant, precision agriculture (crop, sugarcane, BPH, sowing), LangChain summarization,
+ * CRM Azure, Business Plan Buddy.
+ *
+ * aiModelsDeployed: trained / fine-tuned / production-deployed model lines (MPT7B, GPT-3.5 travel,
+ * crop classification, YOLOv8 sugarcane, BPH, sowing, Detectron2, CRM/Azure routing,
+ * agentic LLM stacks, sales embeddings/rankers, NAVTTC OCR/LLM reporting).
+ */
+export const portfolioStats = {
+  projectsDelivered: 9,
+  aiModelsDeployed: 12,
+}
+
 export const siteMeta = {
-  name: 'Hafiz Anas',
-  title: 'Hafiz Anas — AI/ML Engineer Portfolio',
+  name: 'Muhammad Anas',
+  title:
+    'Muhammad Anas — Technical Project Lead | AI/ML Engineer | Agentic AI & LLM Systems',
   description:
-    'AI/ML Engineer specializing in NLP, Computer Vision, and Generative AI. Building production-grade intelligent systems and chatbots.',
-  author: 'Anas Hafeez',
+    'Technical Project Lead and AI/ML Engineer: agentic AI, LLMs (OpenAI, Anthropic), RAG, multi-agent orchestration, government-scale platforms (NAVTTC), MLOps, and cloud (AWS, GCP, Azure).',
+  author: 'Muhammad Anas',
   socials: {
-    github: 'https://github.com/yourusername',
-    linkedin: 'https://linkedin.com/in/yourusername',
+    linkedin: 'https://www.linkedin.com/in/muhammad-anas-748203247',
     email: 'hafiz.anas.official@gmail.com',
+  },
+};
+
+/** Phone digits only with country code (no +) — used for tel: and WhatsApp wa.me */
+export const contact = {
+  phoneDisplay: '+92 346 490 3925',
+  phoneE164: '923464903925',
+  location: 'Islamabad / Lahore, Pakistan',
+};
+
+export const contactLinks = {
+  get mailto() {
+    return `mailto:${siteMeta.socials.email}`;
+  },
+  get tel() {
+    return `tel:+${contact.phoneE164}`;
+  },
+  get whatsapp() {
+    return `https://wa.me/${contact.phoneE164}`;
+  },
+  get linkedin() {
+    return siteMeta.socials.linkedin;
   },
 };
 
@@ -16,64 +52,87 @@ export const navLinks = [
   { label: 'About', to: '/about' },
   { label: 'Experience', to: '/experience' },
   { label: 'Projects', to: '/projects' },
+  { label: 'Contact', to: '/contact' },
 ];
 
+/** Partner cards — brand logos in /public/partners/ (replace files to update; fallback: abbr in UI) */
 export const companies = [
-  { name: 'E-strats', src: '/src/assets/logos/e-strats_logo.PNG' },
-  { name: 'Farmdar', src: '/src/assets/logos/farmdar_logo.PNG' },
-  { name: 'Aircode', src: '/src/assets/logos/aircode_logo.PNG' },
-  { name: '46 Labs', src: '/src/assets/logos/46labs_logo.PNG' },
+  {
+    name: 'E-strats',
+    abbr: 'ES',
+    tagline: 'Enterprise AI · NAVTTC-scale platforms',
+    logo: '/partners/e-strats_logo.png',
+  },
+  {
+    name: 'FARMDAR',
+    abbr: 'FD',
+    tagline: 'Precision ag · CV & satellite ML',
+    logo: '/partners/farmdar.svg',
+  },
+  {
+    name: 'Aircod Tech',
+    abbr: 'AC',
+    tagline: 'Azure CRM · NLP automation',
+    logo: '/partners/aircod.png',
+  },
+  {
+    name: '46 Labs',
+    abbr: '46',
+    tagline: 'Generative AI · NLP products',
+    logo: '/partners/46labs.png',
+  },
 ];
 
 export const services = [
   {
     iconColor: 'text-blue-500 dark:text-blue-400',
-    title: 'Custom AI Model Development',
-    desc: 'From problem definition to deployment, I create ML/NLP/CV models tailored to your needs.',
+    title: 'Agentic AI & LLM Systems',
+    desc: 'LangChain, LangGraph, AutoGen, CrewAI, RAG, MCP, and multi-agent orchestration with OpenAI and Anthropic APIs.',
   },
   {
     iconColor: 'text-purple-500 dark:text-purple-400',
-    title: 'Generative AI Applications',
-    desc: 'Leveraging LLMs to build smart, context-aware chatbots, summarizers, and assistants.',
+    title: 'Technical Project Leadership',
+    desc: 'End-to-end delivery on national-scale platforms: stakeholder engagement, MySQL architecture, AI pipelines, DevOps, and mentoring 3–4 interns.',
   },
   {
     iconColor: 'text-pink-500 dark:text-pink-400',
-    title: 'Computer Vision Solutions',
-    desc: 'Object detection, image classification, and visual analytics to automate processes.',
+    title: 'MLOps, Cloud & DevOps',
+    desc: 'AWS, GCP, Azure, Docker, Kubernetes, MLflow, CI/CD, IIS, Plesk, and Azure DevOps for production AI and backends.',
   },
   {
     iconColor: 'text-green-500 dark:text-green-400',
-    title: 'AI-Powered Chatbot Development',
-    desc: 'Available across time zones for seamless, worldwide collaboration.',
+    title: 'Computer Vision & Geospatial AI',
+    desc: 'YOLOv8, Detectron2, OpenCV, and Google Earth Engine for precision agriculture and satellite pipelines.',
   },
   {
-    iconColor: 'text-green-500 dark:text-green-400',
-    title: 'Data Analysis & Insights',
-    desc: 'Turning raw datasets into actionable business insights with statistical analysis & ML.',
+    iconColor: 'text-amber-500 dark:text-amber-400',
+    title: 'AI Automation Pipelines',
+    desc: 'PaddleOCR, auto qualification generation, dynamic report generation, document indexing, and Azure Cognitive Search.',
   },
 ];
 
+/** Short list for future components; full copy lives in FeaturedProjects.jsx and RESUME.md */
 export const projects = [
   {
-    title: 'AI Chatbot with RAG',
+    title: 'NAVTTC Government Infrastructure Platform (12 systems)',
     description:
-      'An end-to-end RAG pipeline integrated with OpenAI, Pinecone, and LangChain for document Q&A.',
-    tech: ['LangChain', 'OpenAI', 'Next.js', 'Pinecone'],
-    link: 'https://github.com/yourusername/rag-chatbot',
+      'Full TVET lifecycle: qualification development, institute registration, accreditation, certification, testing, LMS, and job placement—with three AI pipelines (OCR, auto qualification, dynamic reporting).',
+    tech: ['Python', 'PaddleOCR', 'LangChain', 'PHP', 'MySQL', 'IIS', 'Plesk', 'Azure DevOps'],
+    link: '#featured-projects',
   },
   {
-    title: 'E-commerce Dashboard',
+    title: 'EmpowerNow — Agentic AI workflow engine',
     description:
-      'A modern analytics dashboard for e-commerce businesses using React, Tailwind, and Chart.js.',
-    tech: ['React', 'TailwindCSS', 'Chart.js', 'Firebase'],
-    link: 'https://github.com/yourusername/ecommerce-dashboard',
+      'WebSocket-driven LangGraph engine with GPT-4o, RAG, parallel agents, tool calling, and memory-safe streaming.',
+    tech: ['LangGraph', 'LangChain', 'FastAPI', 'ChromaDB', 'CouchDB', 'Docker'],
+    link: '#featured-projects',
   },
   {
-    title: 'Multi-Modal AI Assistant',
+    title: 'AI Sales Intelligence pipeline',
     description:
-      'An AI assistant that supports text, image, and voice input for intelligent multi-modal interaction.',
-    tech: ['Whisper', 'Vision API', 'OpenAI', 'Vercel'],
-    link: 'https://github.com/yourusername/ai-assistant',
+      'Azure OpenAI, Functions, and Cognitive Search for documents, CRM automation, and opportunity analysis.',
+    tech: ['Azure Functions', 'Azure OpenAI', 'Cognitive Search', 'SQL Server', 'Docker'],
+    link: '#featured-projects',
   },
 ];
 

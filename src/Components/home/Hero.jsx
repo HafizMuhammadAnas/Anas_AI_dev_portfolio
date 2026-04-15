@@ -12,7 +12,7 @@ const Hero = () => {
   }
 
   return (
-    <section className="min-h-screen flex flex-col justify-center items-start px-6 sm:px-12 lg:px-24 bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-zinc-900 dark:via-zinc-800 dark:to-zinc-900 transition-colors duration-300 relative overflow-hidden">
+    <section className="py-10 md:py-14 lg:py-16 flex flex-col justify-start items-start px-6 sm:px-12 lg:px-24 bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-zinc-900 dark:via-zinc-800 dark:to-zinc-900 transition-colors duration-300 relative overflow-hidden rounded-2xl">
       <Particles
         id="tsparticles"
         init={particlesInit}
@@ -44,24 +44,28 @@ const Hero = () => {
           </motion.p>
           <TypingAnimation />
           <motion.h6 className="mt-2 text-xl font-semibold text-blue-600 dark:text-blue-400" initial={{opacity:0, y:8}} animate={{opacity:1, y:0}} transition={{delay:0.25, duration:0.5}}>
-            Sr.AI Developer || ChatBot Developer || Generative AI Engineer || AI Researcher
+            Technical Project Lead&nbsp;&nbsp;|&nbsp;&nbsp;AI/ML Engineer&nbsp;&nbsp;|&nbsp;&nbsp;Agentic AI &amp; LLM Systems&nbsp;&nbsp;|&nbsp;&nbsp;RAG Pipelines&nbsp;&nbsp;|&nbsp;&nbsp;MLOps
           </motion.h6>
           <br />
           <motion.p initial={{opacity:0}} animate={{opacity:1}} transition={{delay:0.35}}>
-            As an AI/ML Engineer with 4 years of experience in industry, I specialize in crafting innovative AI solutions using Generative Modeling (AutoGen, LangChain, GPT models), Prompt Engineering, and advanced Python programming. With a strong foundation in IBM and Deeplearning.ai certifications, I excel in developing, optimizing, and deploying AI models across diverse platforms. My expertise spans NLP, Computer Vision, and Generative AI, with a proven track record of delivering scalable, high-impact solutions. I thrive in dynamic startup environments, leveraging my problem-solving skills, technical expertise, and passion for innovation to drive progress in AI/ML.
+            Technical Project Lead and AI/ML Engineer with 4+ years, delivering production-grade AI systems and large-scale government technology platforms. Led end-to-end development of a 12-system digital infrastructure for NAVTTC — Pakistan&apos;s national vocational training authority — spanning qualification development, certification, LMS, and job placement. Expert in Agentic AI, LLM integration (OpenAI, Anthropic), RAG pipelines, and multi-agent orchestration (LangChain, LangGraph, AutoGen). Experienced across the full delivery lifecycle: stakeholder engagement, database architecture, AI pipeline engineering, DevOps, and cloud deployment on AWS, GCP, and Azure. Thrives in fast-paced environments leading cross-functional teams and driving measurable outcomes.
           </motion.p>
         </div>
         <motion.div className="flex-shrink-0" initial={{opacity:0, scale:0.8}} animate={{opacity:1, scale:1}} transition={{delay:0.4, duration:0.6}}>
           <img
-            src="/src/assets/images/DSC_0367.JPG"
-            alt="Profile"
-            className="w-48 h-50 rounded-full object-cover shadow-2xl border-4 border-white dark:border-zinc-800"
+            src="/profile.png"
+            alt="Muhammad Anas — Technical Project Lead & AI/ML Engineer"
+            className="w-48 h-48 rounded-full object-cover object-top shadow-2xl border-4 border-white dark:border-zinc-800"
           />
         </motion.div>
       </motion.div>
 
       <motion.ul className="mt-6 space-y-2 text-lg text-gray-700 dark:text-gray-300" initial="hidden" animate="show" variants={{hidden:{opacity:0}, show:{opacity:1, transition:{staggerChildren:0.08}}}}>
-        {['I develop and deploy AI models across diverse platforms.','I build intelligent systems for NLP, Computer Vision, and Generative AI.','I deliver scalable, high-impact AI solutions in startup environments.'].map((item)=> (
+        {[
+          'I architect agentic AI, RAG, and multi-agent systems for real enterprise and government workflows.',
+          'I lead delivery on NAVTTC-scale platforms: MySQL architecture, AI pipelines (OCR, qualification automation, reporting), and DevOps.',
+          'I engage stakeholders, mentor engineers, and ship outcomes across AWS, GCP, and Azure.',
+        ].map((item)=> (
           <motion.li key={item} variants={{hidden:{opacity:0, y:6}, show:{opacity:1, y:0}}}>• {item}</motion.li>
         ))}
       </motion.ul>
@@ -76,14 +80,8 @@ const Hero = () => {
           </Link>
         </motion.div>
         <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-          <a href="mailto:hafiz.anas.official@gmail.com" className="inline-block bg-gradient-to-r from-zinc-900 to-zinc-700 dark:from-zinc-800 dark:to-zinc-600 text-white px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">Contact</a>
+          <Link to="/contact" className="inline-block bg-gradient-to-r from-zinc-900 to-zinc-700 dark:from-zinc-800 dark:to-zinc-600 text-white px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">Contact</Link>
         </motion.div>
-      </motion.div>
-      {/* Social Links */}
-      <SocialLinks />
-
-      <motion.div className="mt-20 relative z-10" animate={{y:[0,6,0]}} transition={{repeat:Infinity, duration:2}}>
-        <span className="text-gray-500 dark:text-gray-400">↓ Scroll Down</span>
       </motion.div>
     </section>
   )

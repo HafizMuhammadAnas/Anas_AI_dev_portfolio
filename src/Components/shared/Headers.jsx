@@ -1,15 +1,16 @@
 import React from 'react'
 import ThemeToggle from '../ThemeToggle'
-import { NavLink } from 'react-router-dom';
-import { navLinks } from '../../config/site'
+import { NavLink, Link } from 'react-router-dom'
+import { navLinks, siteMeta } from '../../config/site'
+
 const Headers = () => {
   return (
     <header className="sticky top-0 w-full px-6 sm:px-12 lg:px-24 py-4 flex items-center justify-between bg-background border-b border-border transition-colors duration-300 z-50">
-      <div className="text-xl font-bold text-gray-900 dark:text-white">
-        Hafiz Anas
-      </div>
+      <Link to="/" className="text-xl font-bold text-gray-900 dark:text-white hover:opacity-90 transition-opacity">
+        {siteMeta.name}
+      </Link>
 
-      <nav className="flex items-center gap-6">
+      <nav className="flex flex-wrap items-center justify-end gap-x-5 gap-y-2">
         {navLinks.map(({ label, to }) => (
           <NavLink
             key={to}
@@ -21,12 +22,6 @@ const Headers = () => {
             {label}
           </NavLink>
         ))}
-        {/* <Link
-          to="/contact"
-          className="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition"
-        >
-          Contact
-        </Link> */}
 
         {/* Dark/Light mode switch */}
         <ThemeToggle />

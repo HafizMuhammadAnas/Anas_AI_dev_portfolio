@@ -1,139 +1,217 @@
 import { motion } from 'framer-motion'
 import Layout from './shared/Layout'
+import { portfolioStats } from '../config/site'
 
 const projects = [
   {
-    title: 'EmpowerID Agent Service – AI-Powered Workflow Automation Platform',
-    description: 'Built a microservices-driven AI orchestration system enabling creation, management, and execution of intelligent workflows. Designed 9 core microservices including AgentService, VectorService, RelayService, CRUDService, IdP, AgentDesigner, BotService, Planner Service, and Executor Service. Integrated LLMs (OpenAI GPT, Anthropic Claude) for semantic reasoning through LiteLLM abstraction layer. Engineered vector search pipelines using Pinecone, ChromaDB, FAISS, and Azure Cognitive Search. Implemented secure authentication via OAuth2/OpenID Connect with Azure AD. Built real-time communication using WebSockets.',
-    tech: ['Python', 'FastAPI', 'React', '.NET', 'Docker', 'Redis', 'CosmosDB', 'MongoDB', 'Azure', 'OpenAI', 'Anthropic', 'Pinecone', 'FAISS', 'ChromaDB', 'OAuth2', 'WebSocket'],
-    link: 'https://github.com/yourusername/empowerid-agent-service',
+    title: 'NAVTTC Government Infrastructure Platform (12 Systems)',
+    description:
+      'Designed and delivered end-to-end architecture for 12 government systems covering the full TVET lifecycle: qualification development, institute registration, accreditation, certification, testing, LMS, and job placement. Built three AI pipelines: PaddleOCR for document digitization, a multi-agent system for automated qualification content generation, and AI-powered dynamic report generation — eliminating manual government workflows. Owned complete database design (MySQL), DevOps (IIS/Plesk), Azure DevOps pipelines, and GitHub management across all 12 repositories.',
+    aiAutomation: [
+      {
+        label: 'PaddleOCR',
+        detail: 'Document digitization for paper-heavy qualification and accreditation workflows.',
+      },
+      {
+        label: 'Auto qualification generation',
+        detail: 'Multi-agent automation for qualification content and structured outputs.',
+      },
+      {
+        label: 'Dynamic report generation',
+        detail: 'AI-powered reporting from operational data for oversight and compliance.',
+      },
+    ],
+    methodologies: [
+      'Requirements and alignment with GIZ and NAVTTC stakeholders',
+      'MySQL modeling with Navicat, MySQL Workbench, and XAMPP',
+      'IIS and Plesk deployment; Azure DevOps and GitHub across 12 repositories',
+      'Team coordination via Slack, Google Chat, and Trello',
+    ],
+    tech: [
+      'Python',
+      'PaddleOCR',
+      'LangChain',
+      'Multi-Agent System',
+      'PHP',
+      'MySQL',
+      'IIS',
+      'Plesk',
+      'Azure DevOps',
+      'GitHub',
+      'REST APIs',
+    ],
+    link: '#',
   },
   {
-    title: 'AI Pipeline for Sales Automation | E-strat',
-    description: 'Architected and built a comprehensive AI-driven pipeline to streamline sales operations by processing CRM data, indexing documents, and generating personalized guidance for sales representatives. Implemented document indexing service for chunking and embedding sales transcripts/emails using Azure OpenAI, enabling semantic search across opportunities. Built AI guidance generation module that queries indexed data to provide context-aware recommendations, reducing manual analysis time by 60%. Developed opportunity similarity analysis using vector embeddings to identify comparable past deals, improving cross-deal learning and win rates. Created risk assessment engine for automated detection of deal risks from unstructured data, with parallel processing for handling high-volume inputs.',
-    tech: ['Python', 'Azure Functions', 'Azure Blob Storage', 'Azure Cognitive Search', 'Azure OpenAI', 'FastAPI', 'SQL Server', 'LangChain'],
-    link: 'https://github.com/yourusername/ai-sales-automation',
+    title: 'EmpowerNow – Agentic AI Workflow Engine',
+    description:
+      'Built a WebSocket-driven agentic AI engine generating structured enterprise workflows from user queries using GPT-4o and custom RAG. Designed a LangGraph orchestration layer supporting parallel agent execution, tool calling, and memory-safe state management with low-latency streaming responses.',
+    tech: [
+      'Python',
+      'AsyncIO',
+      'GPT-4o',
+      'LangChain',
+      'LangGraph',
+      'OpenAI API',
+      'WebSockets',
+      'ChromaDB',
+      'RAG',
+      'FastAPI',
+      'Pydantic',
+      'Docker',
+      'CouchDB',
+    ],
+    link: '#',
   },
   {
-    title: 'MCP-Based AI Developer Assistant MVP',
-    description: 'Developed a comprehensive AI-driven tool to assist developers in generating and modifying code for PHP/Laravel and React applications, leveraging the Model Context Protocol (MCP) for standardized AI interactions. Built MCP server tools for code search, analysis, patch suggestions, and explanations, utilizing OpenAI GPT models to provide context-aware responses. Implemented a RAG layer with ChromaDB to embed and query project codebases, enabling precise retrieval of relevant code snippets. Designed a TypeScript VS Code extension with a chat panel, approval/rejection buttons, and inline diff previews. Ensured robust architecture with Docker containerization, logging, and error handling.',
-    tech: ['Python', 'TypeScript', 'MCP SDK', 'ChromaDB', 'OpenAI API', 'Docker', 'VS Code API', 'Git'],
-    link: 'https://github.com/yourusername/mcp-ai-developer-assistant',
+    title: 'AI Sales Intelligence Pipeline',
+    description:
+      'Engineered an end-to-end pipeline to process sales conversations, documents, and emails — generating actionable insights and automating CRM updates. Implemented document indexing, AI-driven guidance generation, and opportunity analysis using Azure OpenAI and Cognitive Search.',
+    tech: [
+      'Azure Functions',
+      'Azure Storage',
+      'Azure Cognitive Search',
+      'Azure OpenAI',
+      'SQL Server',
+      'REST APIs',
+      'Docker',
+    ],
+    link: '#',
   },
   {
-    title: 'AI Chatbot with RAG',
-    description: 'An end-to-end RAG pipeline integrated with OpenAI, Pinecone, and LangChain for document Q&A.',
-    tech: ['LangChain', 'OpenAI', 'Next.js', 'Pinecone'],
-    link: 'https://github.com/yourusername/rag-chatbot',
+    title: 'AI Educational Assistant',
+    description:
+      'Fine-tuned MPT7B on educational datasets for contextually accurate responses across math, science, and history. Integrated OpenAI Whisper (STT) and Google TTS for voice-based interaction via a Flask API.',
+    tech: ['Python', 'MPT7B', 'Hugging Face Transformers', 'Flask', 'OpenAI Whisper', 'Google TTS'],
+    link: '#',
   },
   {
-    title: 'E-commerce Dashboard',
-    description: 'A modern analytics dashboard for e-commerce businesses using React, Tailwind, and Chart.js.',
-    tech: ['React', 'TailwindCSS', 'Chart.js', 'Firebase'],
-    link: 'https://github.com/yourusername/ecommerce-dashboard',
+    title: 'AI Virtual Travel Assistant (SaaS Chatbot)',
+    description:
+      'Built a domain-fine-tuned GPT-3.5 chatbot for tourism SaaS, integrating live API data and web-scraped content for real-time recommendations.',
+    tech: ['Python', 'GPT-3.5', 'BERT', 'spaCy', 'Flask', 'Docker', 'BeautifulSoup', 'Skyscanner API'],
+    link: '#',
   },
   {
-    title: 'Multi-Modal AI Assistant',
-    description: 'An AI assistant that supports text, image, and voice input for intelligent multi-modal interaction.',
-    tech: ['Whisper', 'Vision API', 'OpenAI', 'Vercel'],
-    link: 'https://github.com/yourusername/ai-assistant',
-  },
-  {
-    title: 'E-Commerce AI Tool Research & Prototype',
-    description: 'Conducted market research and competitor analysis (Helium10, JungleScout, Keepa) to identify gaps in e-commerce seller tools. Investigated data sourcing strategies from platforms (Amazon, eBay, Walmart) and third-party providers. Designed and implemented data pipelines (SQL Server) for product trend analysis, with initial focus on product demand shift prediction. Evaluated feasibility of large-scale training datasets and identified key data quality limitations.',
-    tech: ['Python', 'SQL Server', 'Keepa API', 'Data Cleaning', 'E-commerce Analytics'],
-    link: 'https://github.com/yourusername/ecommerce-ai-tool',
-  },
-  {
-    title: 'AI-Driven Educational Assistant',
-    description: 'Designed and developed an AI-powered educational assistant using the MPT7B language model to provide real-time, personalized learning support. Fine-tuned MPT7B on educational datasets to generate accurate and contextually relevant responses for subjects like math, science, and history. Built a Flask API to serve fine-tune model and integrated it with a user-friendly interface for text and voice interactions using OpenAI Whisper and Google TTS.',
-    tech: ['Python', 'MPT7B', 'Hugging Face Transformers', 'Flask', 'OpenAI Whisper', 'TTS'],
-    link: 'https://github.com/yourusername/ai-educational-assistant',
-  },
-  {
-    title: 'AI-Powered Virtual Travel Assistant',
-    description: 'Designed and developed a SaaS-based AI chatbot using GPT-3.5 and TensorFlow to enhance customer service in the tourism industry. Fine-tuned it for domain-specific recommendations, leveraging NLP & Generative AI for personalized user interactions. Integrated real-time data from APIs and scraped data using BeautifulSoup for accurate and up-to-date responses.',
-    tech: ['Python', 'GPT-3.5', 'TensorFlow', 'BERT', 'spaCy', 'Flask', 'Docker', 'BeautifulSoup'],
-    link: 'https://github.com/yourusername/ai-travel-assistant',
-  },
-  {
-    title: 'CRM Development on Azure',
-    description: 'Led the development of a CRM system on Azure to enhance customer service efficiency and satisfaction. Designed AI/ML algorithms for automatic task assignment, matching service requests with technicians based on skills and availability. Built a chatbot using Azure Bot Framework to automate customer interactions. Integrated a feedback mechanism to capture customer satisfaction and identify areas for improvement.',
-    tech: ['Python', 'Azure Bot Framework', 'Azure Services', 'AI/ML Algorithms', 'Flask', 'Docker'],
-    link: 'https://github.com/yourusername/crm-azure',
+    title: 'CRM on Azure (Bot Framework)',
+    description:
+      'Cloud-native CRM with AI-driven task routing and Azure Bot Framework for automated customer handling and feedback loops (Aircod Tech delivery).',
+    tech: ['Azure', 'Bot Framework', 'Python', 'Docker'],
+    link: '#',
   },
   {
     title: 'Business Plan Buddy',
-    description: 'Developed a platform to simplify business plan creation using Generative AI (AutoGen) and ChatGPT API (Turbo 3.5). Automated the generation of executive summaries, business proposals, and financial models using Prompt Engineering. Built a PostgreSQL database to store user data, preferences, and generated content.',
-    tech: ['Python', 'AutoGen', 'ChatGPT API', 'Prompt Engineering', 'PostgreSQL', 'Flask'],
-    link: 'https://github.com/yourusername/business-plan-buddy',
+    description:
+      'AutoGen + GPT-powered business plan generation with structured outputs.',
+    tech: ['Python', 'AutoGen', 'PostgreSQL', 'Flask'],
+    link: '#',
   },
   {
-    title: 'Crop Classification using Satellite Data',
-    description: 'Developed AI models for crop classification using satellite imagery and geospatial analysis. Integrated Google Earth Engine for efficient satellite data processing and storage. Optimized models for real-time performance, achieving high accuracy in crop classification.',
-    tech: ['Python', 'Google Earth Engine', 'Geopandas', 'Rasterio', 'NDVI Analysis'],
-    link: 'https://github.com/yourusername/crop-classification',
+    title: 'LangChain Document Summarization',
+    description:
+      'RAG-style document ingestion and summarization workflows using LangChain for structured text outputs.',
+    tech: ['Python', 'LangChain', 'Embeddings', 'LLM APIs'],
+    link: '#',
   },
   {
-    title: 'Sugarcane Variety Detection Using YOLOv8',
-    description: 'Implemented YOLOv8 for sugarcane variety detection and classification. Fine-tuned the model on agricultural datasets to achieve high accuracy in identifying different sugarcane varieties from images.',
-    tech: ['Python', 'YOLOv8', 'OpenCV', 'Computer Vision', 'Deep Learning'],
-    link: 'https://github.com/yourusername/sugarcane-detection',
+    title: 'Precision agriculture — CV & geospatial',
+    description:
+      'Other notable work: crop classification via satellite data; sugarcane variety detection (YOLOv8); BPH disease detection and risk mapping; crop sowing date prediction — with GEE and GCP for large-scale imagery.',
+    tech: ['YOLOv8', 'Detectron2', 'GEE', 'GCP', 'Python', 'OpenCV'],
+    link: '#',
   },
 ]
 
 const FeaturedProjects = () => {
   return (
     <Layout>
-    <section id="featured-projects" className="w-full py-20 bg-background">
-      <div className="max-w-6xl mx-auto px-4">
-        <motion.h2
-          className="text-3xl md:text-4xl font-bold mb-12 text-center text-foreground"
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          Featured Projects
-        </motion.h2>
+      <section id="featured-projects" className="w-full py-20 bg-background">
+        <div className="max-w-6xl mx-auto px-4">
+          <motion.h2
+            className="text-3xl md:text-4xl font-bold mb-4 text-center text-foreground"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            Featured Projects
+          </motion.h2>
+          <p className="text-center text-sm text-muted-foreground max-w-2xl mx-auto mb-12">
+            <span className="font-semibold text-foreground">{portfolioStats.projectsDelivered}</span> major initiatives
+            across enterprise AI, government platforms, automation, and CV/geospatial work — key projects and other
+            notable deliverables from my resume.
+          </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {projects.map((project, index) => (
-            <motion.div
-              key={index}
-              className="rounded-xl border border-border bg-card p-6 shadow-sm hover:shadow-md transition-all duration-300"
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.2, duration: 0.5 }}
-              viewport={{ once: true }}
-              whileHover={{ y: -4 }}
-            >
-              <h3 className="text-xl font-semibold mb-2 text-foreground">{project.title}</h3>
-              <p className="text-muted-foreground text-sm mb-4">
-                {project.description}
-              </p>
-              <div className="flex flex-wrap gap-2 mb-4">
-                {project.tech.map((tech, i) => (
-                  <span
-                    key={i}
-                    className="bg-muted text-muted-foreground text-xs px-3 py-1 rounded-full"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline"
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {projects.map((project, index) => (
+              <motion.article
+                key={project.title}
+                className="rounded-xl border border-border bg-card p-6 shadow-sm hover:shadow-md transition-all duration-300"
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: Math.min(index * 0.08, 0.6), duration: 0.5 }}
+                viewport={{ once: true }}
+                whileHover={{ y: -4 }}
               >
-                View Project →
-              </a>
-            </motion.div>
-          ))}
+                <h3 className="text-xl font-semibold mb-2 text-foreground">{project.title}</h3>
+                <p className="text-muted-foreground text-sm mb-4 leading-relaxed">{project.description}</p>
+
+                {project.aiAutomation?.length ? (
+                  <div className="mb-4 rounded-lg border border-purple-500/20 bg-purple-500/5 dark:bg-purple-500/10 px-4 py-3">
+                    <p className="text-[11px] font-semibold uppercase tracking-wide text-purple-700 dark:text-purple-300 mb-2">
+                      AI automation focus
+                    </p>
+                    <ul className="space-y-2 text-sm text-muted-foreground">
+                      {project.aiAutomation.map((item) => (
+                        <li key={item.label}>
+                          <span className="font-medium text-foreground">{item.label}</span>
+                          <span className="text-muted-foreground"> — {item.detail}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+
+                {project.methodologies?.length ? (
+                  <div className="mb-4">
+                    <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground mb-2">
+                      Methodologies & delivery
+                    </p>
+                    <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
+                      {project.methodologies.map((m) => (
+                        <li key={m}>{m}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+
+                <div className="flex flex-wrap gap-2 mb-2">
+                  {project.tech.map((tech) => (
+                    <span
+                      key={tech}
+                      className="bg-muted text-muted-foreground text-xs px-3 py-1 rounded-full"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                {project.link && project.link !== '#' ? (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline mt-2"
+                  >
+                    View Project →
+                  </a>
+                ) : (
+                  <p className="text-xs text-muted-foreground mt-2">Details available on request.</p>
+                )}
+              </motion.article>
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
     </Layout>
   )
 }
